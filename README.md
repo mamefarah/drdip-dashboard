@@ -117,7 +117,10 @@ KOBO_API_TOKEN=your_kobo_account_token
 KOBO_SERVER=https://kf.kobotoolbox.org
 KOBO_ASSET_UID=your_asset_uid
 ALLOWED_ORIGINS=http://localhost:3000,https://your-dashboard.example
+DASHBOARD_ACCESS_KEY=a_long_random_shared_key
 ~~~
+
+`DASHBOARD_ACCESS_KEY` is required: `/api/kobo-proxy` and `/api/kobo-media` return 401 without a matching `X-Dashboard-Key` header, and 503 if the key is not configured (CORS alone does not stop `curl`). The dashboard asks for the key once per browser session and keeps it in `sessionStorage`. For local development only, set `ALLOW_PUBLIC_ACCESS=true` to disable the check. Generate a key with `openssl rand -hex 24`.
 
 Never commit real Kobo credentials, exported raw submissions, or beneficiary PII.
 

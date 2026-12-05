@@ -4,7 +4,7 @@
   "description": "Open-source KoboToolbox monitoring dashboard for DRDIP-II Somali Region field data and development-programme M&E.",
   "private": false,
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "license": "MIT",
   "repository": {
