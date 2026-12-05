@@ -403,7 +403,8 @@ async function loadData() {
     if (clean(localStorage.assetUid)) params.set('asset', localStorage.assetUid);
     if (clean(localStorage.koboServer)) params.set('server', localStorage.koboServer);
     const url = `${proxyBase()}/api/kobo-proxy${params.toString() ? '?' + params.toString() : ''}`;
-    const response = await fetch(url, { cache: 'no-store' });
+    const key = sessionStorage.getItem('dashboardKey');
+    const response = await fetch(url, { cache: 'no-store', headers: key ? { 'X-Dashboard-Key': key } : {} });
     if (!response.ok) throw new Error(await response.text());
     const data = await response.json();
     appState.raw = Array.isArray(data.results) ? data.results : [];

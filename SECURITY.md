@@ -24,6 +24,7 @@ The dashboard assumes:
 - Kobo upstream traffic uses HTTPS.
 - Kobo server and media hosts are validated against explicit allowlists.
 - ALLOWED_ORIGINS contains only trusted dashboard origins.
+- API access requires the shared DASHBOARD_ACCESS_KEY (sent as `X-Dashboard-Key`); the endpoints fail closed when it is not configured. This is a single shared key, not per-user authentication; rotate it if someone leaves the team.
 - Proxied responses use no-store caching.
 - Raw beneficiary or personally identifiable data is not committed to the repository.
 
